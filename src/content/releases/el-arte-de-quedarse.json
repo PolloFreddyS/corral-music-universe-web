@@ -1,0 +1,69 @@
+{
+  "title": "El Arte De Quedarse",
+  "type": "album",
+  "releaseDate": "2026-12-14",
+  "status": "published",
+  "approved": true,
+  "language": "es",
+  "artwork": "el-arte-de-quedarse.jpg",
+  "tracklist": [
+    {
+      "title": "Quédate",
+      "duration": "3:21"
+    },
+    {
+      "title": "Si Me Vuelves a Mirar",
+      "duration": "3:17"
+    },
+    {
+      "title": "Bésame sin controles",
+      "duration": "5:36"
+    },
+    {
+      "title": "Temporada de Tormentas",
+      "duration": "4:18"
+    },
+    {
+      "title": "El Arte de Amar",
+      "duration": "4:19"
+    },
+    {
+      "title": "No Te Vayas a Dormir Enojada",
+      "duration": "4:43"
+    },
+    {
+      "title": "No Me Sueltes",
+      "duration": "4:12"
+    },
+    {
+      "title": "La Última Fotografía",
+      "duration": "4:07"
+    },
+    {
+      "title": "No Soy Invencible",
+      "duration": "3:26"
+    },
+    {
+      "title": "Un Libro Completo",
+      "duration": "4:50"
+    },
+    {
+      "title": "El Camino Hasta Tu Paz",
+      "duration": "6:03"
+    }
+  ],
+  "copyright": "℗ © 2026 Corral Music Universe",
+  "links": {
+    "spotify": {
+      "url": "https://open.spotify.com/album/3ZGIYpJVAhuOyrjoMYbgo2",
+      "verified": true,
+      "verifiedOn": "2026-12-15"
+    },
+    "appleMusic": {
+      "url": "https://music.apple.com/us/album/el-arte-de-quedarse/6847003162",
+      "verified": true,
+      "verifiedOn": "2026-12-15"
+    }
+  },
+  "spotifyEmbedId": "3ZGIYpJVAhuOyrjoMYbgo2"
+}
