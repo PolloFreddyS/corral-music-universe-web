@@ -1,16 +1,18 @@
 name: Sync new releases
 
-# Every day, look for new Corral Music Universe releases on Spotify and for new
-# Apple Music links. If anything changed, open (or update) ONE pull request.
-# Nothing is published until the owner approves and merges that PR.
+# Every 6 hours, look for new Corral Music Universe releases on Spotify and for new
+# Apple Music links. If anything changed AND the whole site still passes every
+# check, commit the update to main and publish it right away (owner-approved
+# auto-publishing, 2026-12-14). If a check fails, nothing is committed and the
+# run fails, so GitHub emails the owner.
 on:
   schedule:
     - cron: '0 */6 * * *' # every 6 hours (UTC)
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: write # commit the catalog update to main
+  actions: write # start the deploy workflow
 
 concurrency:
   group: sync-releases
@@ -35,7 +37,7 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: node scripts/sync/sync-releases.mjs
 
-      # PRs opened with GITHUB_TOKEN don't trigger other workflows, so verify here.
+      # Commits made with GITHUB_TOKEN don't trigger other workflows, so verify here.
       - name: Verify the updated site
         if: steps.sync.outputs.changes != '0'
         env:
@@ -48,31 +50,20 @@ jobs:
           npm run build
           npm run check:links
 
-      - name: Open or update the pull request
+      - name: Commit to main and publish
         if: steps.sync.outputs.changes != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          branch=sync/new-releases
           git config user.name "cmu-release-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$branch"
           git add src/content/releases src/assets/releases
-          git commit -m "New releases from Spotify / Apple Music ($(date -u +%F))"
-          git push --force origin "$branch"
+          git commit -m "New releases from Spotify / Apple Music ($(date -u +%F))" -m "$(cat .sync-report.md)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main -f confirm="PUBLISH CMU"
           {
-            echo "Automatic catalog update. **Merging this PR publishes it** (once the site is live)."
+            echo "### Published to the site"
             echo
             cat .sync-report.md
-            echo
-            echo "### Please check before merging"
-            echo "- [ ] Title, cover and date look right"
-            echo "- [ ] \`language\` guess is correct (en/es) in the JSON"
-            echo "- [ ] Optional: add a \`description\` (en + es) and \`story\`"
-            echo "- [ ] Set \`approved\` to \`false\` if this release should NOT appear on the site"
-          } > pr-body.md
-          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$branch" --body-file pr-body.md
-          else
-            gh pr create --head "$branch" --base main --title "New release(s) detected" --body-file pr-body.md
-          fi
+          } >> "$GITHUB_STEP_SUMMARY"

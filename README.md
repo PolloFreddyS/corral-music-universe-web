@@ -67,14 +67,13 @@ The homepage hero always shows the newest public release. It is calculated from 
 
 It also asks **Apple's public iTunes Lookup API** (no key needed) and adds Apple Music links as soon as a release appears there.
 
-On GitHub, `sync-releases.yml` runs this every 6 hours. When something changed, it verifies the whole site and opens or updates one pull request, **"New release(s) detected"**. **Merging that PR is the approval**: after launch, the merge triggers the deploy automatically. Nothing is published without that merge.
+On GitHub, `sync-releases.yml` runs this every 6 hours. When something changed, it verifies the whole site (lint, type check, tests, build, link and privacy check). If everything passes, it commits the update to `main` and starts the deploy, so **a new release appears on the site within about 6 hours with no manual step**. If any check fails, nothing is committed and GitHub emails you about the failed run. To hide a release, set `"approved": false` in its JSON file.
 
 A release dated in the future is hidden until its date. The daily rebuild makes it appear on release day.
 
 **One-time setup on GitHub:**
 
 1. In **Settings → Secrets and variables → Actions → Secrets**, add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` from your Spotify developer app.
-2. In **Settings → Actions → General → Workflow permissions**, tick **"Allow GitHub Actions to create and approve pull requests"**.
 
 **Running it locally:**
 
@@ -86,7 +85,7 @@ A release dated in the future is hidden until its date. The daily rebuild makes 
 2. Run `node scripts/sync/sync-releases.mjs --dry-run` to see what it would add.
 3. Drop `--dry-run` to actually write the files.
 
-**What still needs a human:** descriptions and stories, credits, a check of the language guess, and full-resolution artwork if you want it. The PR checklist reminds you.
+**What still needs a human:** descriptions and stories, credits, a check of the language guess, and full-resolution artwork if you want it. Each run's summary on the Actions tab lists what was added.
 
 ## Languages
 
